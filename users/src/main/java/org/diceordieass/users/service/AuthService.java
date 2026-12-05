@@ -48,7 +48,7 @@ public class AuthService {
 
     }
 
-    @Transactional
+    @Transactional(noRollbackFor = org.diceordieass.users.exception.InvalidRefreshTokenException.class)
     public LoginResult refresh(String rawOldToken) {
 
         UUID userId = refreshTokenService.rotate(rawOldToken);

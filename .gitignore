@@ -40,5 +40,14 @@ bin/
 .DS_Store
 
 ### Project ###
-CLAUDE.md
 docs/LEARNING-PLAN.md
+
+### Local files ###
+/.local/
+
+### Frontend ###
+node_modules/
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+*.tsbuildinfo

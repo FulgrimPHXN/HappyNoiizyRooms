@@ -38,7 +38,7 @@ public class RefreshTokenService {
     }
 
     // Возвращает владельца; выпуск новой пары токенов координирует AuthService.
-    @Transactional
+    @Transactional(noRollbackFor = org.diceordieass.users.exception.InvalidRefreshTokenException.class)
     public UUID rotate(String rawOldToken) {
 
         RefreshToken token = refreshTokenRepository.findByTokenHash(hash(rawOldToken))

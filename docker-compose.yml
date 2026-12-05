@@ -33,6 +33,22 @@ services:
       timeout: 5s
       retries: 10
 
+  postgres-items:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: items
+      POSTGRES_USER: items
+      POSTGRES_PASSWORD: items
+    ports:
+      - "5434:5432"
+    volumes:
+      - postgres-items-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U items -d items"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
   prometheus:
 
     image: prom/prometheus:v2.54.1
@@ -65,6 +81,7 @@ services:
       - prometheus
 
 volumes:
+  postgres-items-data:
   postgres-users-data:
   postgres-rooms-data:
   prometheus-data:
